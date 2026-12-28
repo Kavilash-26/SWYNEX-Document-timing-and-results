@@ -1,0 +1,23 @@
+=== SWYNEX Task 4 Report Validation: Document timing and results ===
+timestamp_utc: 2026-12-28T04:52:14Z
+data_classification: synthetic practice data only (no PII or credentials)
+signoff_status: NO_PHYSICAL_SIGNOFF (functional documentation only)
+
+[SCHEMA] rows=16 match=PASS | truth_table_mismatches=0
+
+[VALIDATION_CASES]
+  T01 | Normal input | exp=OUTPUT=1 | obs=OUTPUT=1 | PASS
+  T02 | Missing or empty input | exp=REJECT_MISSING | obs=REJECT_MISSING | PASS
+  T03 | Constraint violation | exp=REJECT_DOMAIN | obs=REJECT_DOMAIN | PASS
+  T04 | Normal input (reset priority) | exp=OUTPUT=0 | obs=OUTPUT=0 | PASS
+  T05 | Normal input (enable low) | exp=OUTPUT=0 | obs=OUTPUT=0 | PASS
+  T06 | Constraint violation (non-numeric) | exp=REJECT_DOMAIN | obs=REJECT_DOMAIN | PASS
+  T07 | Constraint violation (negative value) | exp=REJECT_DOMAIN | obs=REJECT_DOMAIN | PASS
+  T08 | Constraint violation (empty case_id) | exp=REJECT_MISSING | obs=REJECT_MISSING | PASS
+  T09 | Constraint violation (duplicate case_id) | exp=REJECT_DUPLICATE | obs=REJECT_DUPLICATE | PASS
+  T10 | Exhaustive truth table | obs=MISMATCHES=0 | PASS
+  T11 | Annotated waveform & budget SVGs | obs=2/2 | PASS
+  T12 | Signoff honesty & simulator status | obs=TBD_EXPLICIT,IVERILOG=NOT_INSTALLED | PASS
+
+OVERALL_STATUS: PASS
+PASSED_CASES: 12/12

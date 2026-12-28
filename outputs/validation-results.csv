@@ -1,0 +1,13 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,OUTPUT=1,OUTPUT=1,PASS,Valid row 'T08'; outputs/report-validation-log.txt
+T02,Missing or empty input,REJECT_MISSING,REJECT_MISSING,PASS,Missing or empty field 'input_b'; outputs/report-validation-log.txt
+T03,Constraint violation,REJECT_DOMAIN,REJECT_DOMAIN,PASS,"Field 'input_a' value '2' not in {0, 1}; outputs/report-validation-log.txt"
+T04,Normal input (reset priority),OUTPUT=0,OUTPUT=0,PASS,Valid row 'T16'; outputs/report-validation-log.txt
+T05,Normal input (enable low),OUTPUT=0,OUTPUT=0,PASS,Valid row 'T04'; outputs/report-validation-log.txt
+T06,Constraint violation (non-numeric),REJECT_DOMAIN,REJECT_DOMAIN,PASS,"Field 'enable' value 'X' not in {0, 1}; outputs/report-validation-log.txt"
+T07,Constraint violation (negative value),REJECT_DOMAIN,REJECT_DOMAIN,PASS,"Field 'reset' value '-1' not in {0, 1}; outputs/report-validation-log.txt"
+T08,Constraint violation (empty case_id),REJECT_MISSING,REJECT_MISSING,PASS,Missing or empty case_id; outputs/report-validation-log.txt
+T09,Constraint violation (duplicate case_id),REJECT_DUPLICATE,REJECT_DUPLICATE,PASS,Duplicate case_id 'T08'; outputs/report-validation-log.txt
+T10,Exhaustive truth table consistency,MISMATCHES=0,MISMATCHES=0,PASS,All 16 rows match (~reset)&enable&input_a&input_b; docs/simulation-report.md
+T11,Annotated waveform & timing budget SVGs,"DIAGRAMS=2/2,CYCLES=12/12","DIAGRAMS=2/2,CYCLES=12/12",PASS,outputs/waveform-annotated.svg and outputs/timing-budget-diagram.svg
+T12,Signoff honesty & simulator status,NO_FABRICATED_SIGNOFF,"TBD_EXPLICIT,IVERILOG=NOT_INSTALLED",PASS,outputs/timing-assumptions.csv explicitly marks physical delays TBD

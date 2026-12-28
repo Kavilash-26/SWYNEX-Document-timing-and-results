@@ -1,0 +1,12 @@
+parameter,value,meaning,signoff_note
+clock_domain,clk,Single rising-edge global clock,Functional baseline (no CDC)
+nominal_tb_period,10 ns (100 MHz),Testbench stimulus period only,NOT a signoff frequency target
+reset_polarity,Active-high (1),Synchronous reset sampled at posedge clk,Matches practice-data.csv T09-T16
+enable_low_behavior,Clear to 0,output_q <= 1'b0 when enable=0 (no hold),Matches practice-data.csv T01-T04
+output_latency,1 cycle (seq) / 0 cycle (comb),Registered output_q avoids glitches,Both match steady-state CSV
+clock_skew_jitter,0 ns (idealized),Ideal clock in behavioral sim,TBD at CTS / post-route STA
+t_cq_delay,TBD,Flip-flop clock-to-Q delay,Requires PDK/FPGA library + STA
+t_comb_delay,TBD,Combinational (~rst)&en&a&b path,Requires synthesis + STA
+t_su_t_h,TBD,Input setup / hold requirements,Requires library cell characterization
+pvt_corners,Not evaluated,No SS/TT/FF voltage/temp corners,No physical signoff performed
+power_area,Not evaluated,No synthesis netlist or gate count,Out of scope for Task 4

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="270" viewBox="0 0 880 270">
+  <style>
+    text { font-family: 'Segoe UI', Arial, sans-serif; }
+    .t { font-size: 15px; font-weight: 700; fill: #0f172a; }
+    .s { font-size: 11px; fill: #475569; }
+    .m { font-family: Consolas, monospace; font-size: 12px; font-weight: 700; fill: #0f172a; }
+    .b { font-size: 11px; font-weight: 600; text-anchor: middle; }
+  </style>
+  <rect width="880" height="270" fill="#ffffff" rx="6"/>
+  <text x="24" y="28" class="t">Conceptual Single-Cycle Timing Budget (Symbolic Only — No Physical Signoff)</text>
+  <text x="24" y="47" class="s">Setup constraint:  T_clk  &gt;=  t_cq  +  t_comb  +  t_su  +  t_skew    |    Hold constraint:  t_cq(min) + t_comb(min)  &gt;=  t_h + t_skew</text>
+  <line x1="60" y1="88" x2="820" y2="88" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4,4"/>
+  <line x1="120" y1="74" x2="120" y2="206" stroke="#0f172a" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="720" y1="74" x2="720" y2="206" stroke="#0f172a" stroke-width="2" stroke-dasharray="4,3"/>
+  <text x="120" y="68" class="b" fill="#0f172a">Launch posedge clk</text>
+  <text x="720" y="68" class="b" fill="#0f172a">Capture posedge clk</text>
+  <rect x="120" y="108" width="120" height="44" rx="4" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="180" y="128" class="b" fill="#1d4ed8">t_cq</text>
+  <text x="180" y="143" class="s" text-anchor="middle">FF clk→Q</text>
+  <rect x="240" y="108" width="210" height="44" rx="4" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="345" y="128" class="b" fill="#6d28d9">t_comb</text>
+  <text x="345" y="143" class="s" text-anchor="middle">(~rst) &amp; en &amp; a &amp; b</text>
+  <rect x="450" y="108" width="140" height="44" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="520" y="128" class="b" fill="#15803d">Slack (&gt;= 0)</text>
+  <text x="520" y="143" class="s" text-anchor="middle">Timing margin</text>
+  <rect x="590" y="108" width="60" height="44" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="620" y="128" class="b" fill="#b45309">t_skew</text>
+  <text x="620" y="143" class="s" text-anchor="middle">Uncert.</text>
+  <rect x="650" y="108" width="70" height="44" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="685" y="128" class="b" fill="#b91c1c">t_su</text>
+  <text x="685" y="143" class="s" text-anchor="middle">Setup</text>
+  <rect x="720" y="108" width="54" height="44" rx="4" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+  <text x="747" y="128" class="b" fill="#be185d">t_h</text>
+  <text x="747" y="143" class="s" text-anchor="middle">Hold</text>
+  <line x1="120" y1="184" x2="720" y2="184" stroke="#0f172a" stroke-width="2"/>
+  <polygon points="120,184 130,179 130,189" fill="#0f172a"/>
+  <polygon points="720,184 710,179 710,189" fill="#0f172a"/>
+  <rect x="330" y="172" width="180" height="22" fill="#ffffff"/>
+  <text x="420" y="187" class="m" text-anchor="middle">T_clk = 10 ns (nominal)</text>
+  <text x="24" y="236" class="s">Note: Proportions are illustrative only. Actual numerical delays depend on PDK/FPGA library, PVT corners, wire load, and placement/routing (not yet run).</text>
+  <text x="24" y="254" class="s">All values marked TBD in outputs/timing-assumptions.csv — zero fabricated signoff numbers.</text>
+</svg>
